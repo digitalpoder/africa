@@ -30,11 +30,11 @@ header.top{border-top:6px solid var(--lila);border-bottom:1px solid var(--line);
 header.top .wrap{padding-block:28px 0;display:grid;gap:18px}
 .brand{display:grid;grid-template-columns:140px minmax(0,1fr) 140px;gap:16px;align-items:center;text-align:center}
 .brand::after{content:""}
-@media (max-width:600px){.brand{grid-template-columns:84px minmax(0,1fr);gap:10px}.brand::after{display:none}}
+@media (max-width:600px){.brand{grid-template-columns:minmax(0,1fr);gap:12px}.brand::after{display:none}}
 .logo{display:grid;justify-items:center;gap:6px;justify-self:start}
 .logo img{width:64px;height:auto}
 .logo span{font-family:"Montserrat",var(--body);font-weight:500;font-size:.8rem;letter-spacing:.2em;margin-right:-.2em;color:var(--logo);white-space:nowrap}
-@media (max-width:600px){.logo img{width:44px}.logo span{font-size:.58rem;letter-spacing:.14em;margin-right:-.14em}}
+@media (max-width:600px){.logo{justify-self:center;grid-auto-flow:column;align-items:center;gap:10px}.logo img{width:36px}.logo span{font-size:.75rem}}
 .brand h1{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.2;margin:0;text-wrap:balance;color:var(--accent)}
 .brand p{margin:4px auto 0;color:var(--muted);max-width:68ch}
 .eyebrow{font-weight:700;font-size:.88rem;color:var(--muted)}
@@ -48,7 +48,7 @@ header.top .wrap{padding-block:28px 0;display:grid;gap:18px}
 .legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
 .legend b{font-family:var(--mono);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
 
-nav.tabs{display:flex;justify-content:center;gap:4px;margin-top:6px;overflow-x:auto}
+nav.tabs{display:flex;justify-content:safe center;gap:4px;margin-top:6px;overflow-x:auto}
 nav.tabs a{padding:12px 16px;text-decoration:none;color:var(--muted);font-weight:700;font-size:1rem;border-bottom:4px solid transparent;white-space:nowrap}
 nav.tabs a[aria-current="page"]{color:var(--accent);border-color:var(--accent)}
 nav.tabs a:hover{color:var(--ink)}
@@ -148,6 +148,17 @@ ol.results{list-style:none;margin:0;padding:0;display:grid}
 .about .fine{font-size:.92rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;background:var(--band)}
 footer .wrap{padding-block:20px}
+@media (max-width:600px){
+  header.top .wrap{padding-block:20px 0;gap:14px}
+  .brand h1{font-size:1.5rem}
+  .eyebrow{font-size:.82rem}
+  .brand p{font-size:.95rem}
+  nav.tabs{flex-wrap:wrap;gap:0;overflow:visible}
+  nav.tabs a{padding:10px 10px;font-size:.92rem}
+  .searchbar{grid-template-columns:minmax(0,1fr)}
+  .status{align-items:flex-start}
+  .legend{gap:6px 14px;font-size:.85rem}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 [hidden]{display:none!important}
 body{margin:0}
