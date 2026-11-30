@@ -21,11 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: https://digitalpoder.github.io/africa/
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -81,15 +81,51 @@ jobs:
             git push
           fi
 
+      - name: Comprobar si hay que publicar
+        id: publicar
+        run: |
+          # En las ejecuciones horarias solo se publica si la web en línea no tiene ya
+          # estos mismos datos. Así se evitan despliegues innecesarios (y sus fallos).
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "hacer=true" >> "$GITHUB_OUTPUT"; echo "Publicación pedida a mano o por cambio en el código"; exit 0
+          fi
+          URL="https://digitalpoder.github.io/africa/data/repositorio.json"
+          if curl -sSfL --retry 3 -o /tmp/en_linea.json "$URL" && cmp -s /tmp/en_linea.json data/repositorio.json; then
+            echo "hacer=false" >> "$GITHUB_OUTPUT"; echo "La web ya está al día: no se publica"
+          else
+            echo "hacer=true" >> "$GITHUB_OUTPUT"; echo "La web no coincide con la matriz: se publica"
+          fi
+
       - name: Preparar la web
+        if: steps.publicar.outputs.hacer == 'true'
         run: |
           mkdir _site
           cp -r index.html assets data _site/
           rm -f _site/data/referencias_complementarias.md _site/data/cache_*.json
 
       - uses: actions/configure-pages@v5
+        if: steps.publicar.outputs.hacer == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.publicar.outputs.hacer == 'true'
         with:
           path: _site
+
+      # GitHub a veces tarda en registrar el paquete de la web y el despliegue falla con
+      # «No artifacts named github-pages». Se reintenta hasta dos veces, con esperas.
+      - id: deploy1
+        if: steps.publicar.outputs.hacer == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Esperar antes de reintentar
+        if: steps.publicar.outputs.hacer == 'true' && steps.deploy1.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.publicar.outputs.hacer == 'true' && steps.deploy1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Esperar antes del último intento
+        if: steps.publicar.outputs.hacer == 'true' && steps.deploy2.outcome == 'failure'
+        run: sleep 120
       - id: deploy
+        if: steps.publicar.outputs.hacer == 'true' && steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v4
