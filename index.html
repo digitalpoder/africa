@@ -622,7 +622,7 @@ function pairChart(codeA, codeB, labA, labB, colA, colB, isos, title, unit){
   const pct = /%/.test(unit||"");
   const lab = r => [ISO_S[r.i], `(${(r.a||r.b)[0]})`];
   const box = chartBox(title, unit,
-    `Último año disponible para cada país, entre paréntesis. Fuente: Banco Mundial, World Development Indicators, a partir de datos de ${daEsc(bmName(codeA).fuente)}. <a href="${bmLink(codeA)}" target="_blank" rel="noopener">${daEsc(labA)}</a> · <a href="${bmLink(codeB)}" target="_blank" rel="noopener">${daEsc(labB)}</a>.`,
+    `Último año disponible para cada país, entre paréntesis.${isos.length>rows.length?` Sin datos para ${isos.filter(i=>!rows.some(r=>r.i===i)).map(i=>ISO_N[i]).join(" ni ")}.`:""} Fuente: Banco Mundial, World Development Indicators, a partir de datos de ${daEsc(bmName(codeA).fuente)}. <a href="${bmLink(codeA)}" target="_blank" rel="noopener">${daEsc(labA)}</a> · <a href="${bmLink(codeB)}" target="_blank" rel="noopener">${daEsc(labB)}</a>.`,
     tbl(["País",labA,labB,"Año"], rows.map(r=>[ISO_N[r.i], r.a?r.a[1]:null, r.b?r.b[1]:null, String((r.a||r.b)[0])])));
   queue(()=>{
     const el = document.getElementById(box.id); if(!el||!window.Chart) return;
