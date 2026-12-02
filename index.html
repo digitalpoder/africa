@@ -661,7 +661,7 @@ function daRender(){
   if(!DA){ body.innerHTML = '<p class="da-empty">No se han podido cargar los datos. Recarga la página en unos segundos.</p>'; return; }
   let h = "";
   const consult = BM && BM.consultado ? new Date(BM.consultado).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}) : "";
-  const bmNote = BM ? `<p class="da-note">Los gráficos con la etiqueta «Banco Mundial» usan los <a href="https://datatopics.worldbank.org/world-development-indicators/" target="_blank" rel="noopener">World Development Indicators</a>, que recogen datos de la UIT, la OIT, el Global Findex y el programa SDG7. Consulta: ${consult}. Para explorar más indicadores, visita el <a href="https://data360.worldbank.org/en/digital" target="_blank" rel="noopener">portal Data360 del Banco Mundial</a>. Las cifras de las fichas proceden de la fuente que se indica en cada una y pueden diferir de las del Banco Mundial por el año, la definición o el método.</p>`
+  const bmNote = BM ? `<p class="da-note">Los gráficos con la etiqueta «Banco Mundial» usan los <a href="https://datatopics.worldbank.org/world-development-indicators/" target="_blank" rel="noopener">World Development Indicators</a>, que recogen datos de la UIT, la OIT, el Global Findex y el programa SDG7.</p>`
     : `<p class="da-note">Los gráficos del Banco Mundial aparecerán cuando la tarea automática descargue los datos.</p>`;
 
   if(daPais === "cmp"){
