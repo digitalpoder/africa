@@ -69,11 +69,22 @@ jobs:
           print("Sin cambios en la matriz" if same else "La matriz ha cambiado")
           EOF
 
+      - name: Descargar indicadores del Banco Mundial
+        continue-on-error: true   # si la API falla, la web sigue con los datos anteriores
+        run: |
+          # Como mucho una descarga por semana; con «Run workflow» se fuerza.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python scripts/indicadores_bm.py --forzar
+          else
+            python scripts/indicadores_bm.py
+          fi
+
       - name: Guardar los datos en el repositorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data/repositorio.json data/cache_doi.json data/cache_oa.json
+          if [ -f data/indicadores_bm.json ]; then git add data/indicadores_bm.json; fi
           if git diff --cached --quiet; then
             echo "Nada que guardar"
           else
@@ -89,8 +100,9 @@ jobs:
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "hacer=true" >> "$GITHUB_OUTPUT"; echo "Publicación pedida a mano o por cambio en el código"; exit 0
           fi
-          URL="https://digitalpoder.github.io/africa/data/repositorio.json"
-          if curl -sSfL --retry 3 -o /tmp/en_linea.json "$URL" && cmp -s /tmp/en_linea.json data/repositorio.json; then
+          BASE="https://digitalpoder.github.io/africa/data"
+          igual() { curl -sSfL --retry 3 -o /tmp/en_linea.json "$BASE/$1" && cmp -s /tmp/en_linea.json "data/$1"; }
+          if igual repositorio.json && { [ ! -f data/indicadores_bm.json ] || igual indicadores_bm.json; }; then
             echo "hacer=false" >> "$GITHUB_OUTPUT"; echo "La web ya está al día: no se publica"
           else
             echo "hacer=true" >> "$GITHUB_OUTPUT"; echo "La web no coincide con la matriz: se publica"
