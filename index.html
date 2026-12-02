@@ -140,6 +140,39 @@ ol.results{list-style:none;margin:0;padding:0;display:grid}
 .fu-group li a,.fu-group li strong{font-weight:700;font-size:1rem}
 .fu-group li span{font-size:.92rem;color:var(--muted)}
 
+/* Datos de digitalización */
+:root{--c-gnb:#c8102e; --c-cpv:#1f5fbf; --c-afw:#8f55d6; --c-ssf:#6b7280; --c-mujer:#c2367f; --c-hombre:#2f6f8f; --c1:#4a2c8f; --c2:#e8622a}
+.da-intro{max-width:72ch;color:var(--muted);margin:0 0 18px}
+.da-switch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.da-switch button{all:unset;cursor:pointer;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:.98rem;display:inline-flex;align-items:center;gap:8px}
+.da-switch button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.da-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.da-switch button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.da-block{margin:0 0 34px}
+.da-block>h2{font-family:var(--display);font-weight:600;font-size:1.3rem;color:var(--accent);margin:0 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.da-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.da-card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--cc,var(--accent));border-radius:8px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.da-card .v{font-family:var(--display);font-weight:600;font-size:1.65rem;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.da-card .t{font-size:1rem;line-height:1.45}
+.da-card .s{font-size:.85rem;color:var(--muted);line-height:1.4}
+.da-charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:18px;margin-top:16px}
+.da-chart{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:10px;min-width:0}
+.da-chart h3{font-family:var(--body);font-weight:700;font-size:1.05rem;margin:0;line-height:1.35}
+.da-chart .u{font-size:.88rem;color:var(--muted);margin-top:-6px}
+.da-chart .cv{position:relative;height:280px}
+.da-chart figcaption{font-size:.85rem;color:var(--muted);line-height:1.45}
+.da-chart details{font-size:.88rem}
+.da-chart summary{cursor:pointer;color:var(--accent);font-weight:700}
+.da-chart table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}
+.da-chart th,.da-chart td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+.da-chart td.n,.da-chart th.n{text-align:right}
+.da-empty{color:var(--muted);font-size:.95rem;padding:30px 0;text-align:center}
+.da-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+.da-key div{background:var(--soft);border-radius:8px;padding:12px 14px;display:grid;gap:2px}
+.da-key b{font-family:var(--display);font-size:1.35rem;font-weight:600;font-variant-numeric:tabular-nums}
+.da-key span{font-size:.88rem;color:var(--muted);line-height:1.35}
+.da-note{font-size:.9rem;color:var(--muted);max-width:80ch;border-top:1px solid var(--line);padding-top:14px}
+
 /* Acerca */
 .about{max-width:70ch;display:grid;gap:18px}
 .about h2{font-family:var(--display);font-weight:600;font-size:1.4rem;margin:12px 0 0;color:var(--accent)}
@@ -183,6 +216,7 @@ img{max-width:100%}
     </div>
     <nav class="tabs" aria-label="Secciones">
       <a href="#catalogo" data-view="catalogo">Catálogo</a>
+      <a href="#datos" data-view="datos">Datos de digitalización</a>
       <a href="#fuentes" data-view="fuentes">Fuentes y bases de datos</a>
       <a href="#acerca" data-view="acerca">Acerca del repositorio</a>
     </nav>
@@ -238,6 +272,16 @@ img{max-width:100%}
         <ol class="results" id="results"></ol>
         <div class="more"><button class="btn" id="more" hidden>Mostrar más</button></div>
       </div>
+    </section>
+
+    <section id="v-datos" hidden>
+      <p class="da-intro">Cifras sobre conectividad, brecha de género y dinero móvil en los países del proyecto. Cada dato indica su fuente: bibliografía científica, documentación oficial o datos de organismos internacionales. Los gráficos comparativos se actualizan solos con los World Development Indicators del Banco Mundial.</p>
+      <div class="da-switch" role="group" aria-label="País">
+        <button data-pais="gb" aria-pressed="true"><i style="background:var(--c-gnb)"></i>Guinea-Bisáu</button>
+        <button data-pais="cv" aria-pressed="false"><i style="background:var(--c-cpv)"></i>Cabo Verde</button>
+        <button data-pais="cmp" aria-pressed="false"><i style="background:linear-gradient(90deg,var(--c-gnb) 50%,var(--c-cpv) 50%)"></i>Comparar con África</button>
+      </div>
+      <div id="da-body"><p class="da-empty">Cargando datos…</p></div>
     </section>
 
     <section id="v-fuentes" hidden>
@@ -477,8 +521,10 @@ $("#foot").textContent = `${R.length} referencias y ${DATA.fuentes.length} fuent
 
 // Vistas
 function route(){
-  const v = ["catalogo","fuentes","acerca"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "catalogo";
-  ["catalogo","fuentes","acerca"].forEach(k=>{$("#v-"+k).hidden = k!==v;});
+  const VIEWS = ["catalogo","datos","fuentes","acerca"];
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "catalogo";
+  VIEWS.forEach(k=>{$("#v-"+k).hidden = k!==v;});
+  if(v==="datos") initDatos();
   document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.dataset.view===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
 }
 window.addEventListener("hashchange",route); route(); render();
@@ -486,6 +532,181 @@ window.addEventListener("hashchange",route); route(); render();
 fetch("data/repositorio.json",{cache:"no-cache"}).then(r=>{if(!r.ok) throw new Error(r.status); return r.json();})
   .then(start)
   .catch(()=>{document.getElementById("results").innerHTML='<li class="empty">No se han podido cargar los datos del repositorio. Recarga la página en unos segundos.</li>';});
+</script>
+
+<script>
+/* ---------- Datos de digitalización ---------- */
+let DA = null, BM = null, daPais = "gb", daCharts = [], daLoading = null;
+const ISO_N = {GNB:"Guinea-Bisáu", CPV:"Cabo Verde", AFW:"África Occ. y Central", SSF:"África Subsahariana"};
+const PAIS_ISO = {gb:"GNB", cv:"CPV"};
+const ISO_S = {GNB:"Guinea-Bisáu", CPV:"Cabo Verde", AFW:"África Occ.", SSF:"África Subs."};
+const small = () => window.innerWidth < 600;
+const nf = new Intl.NumberFormat("es-ES",{maximumFractionDigits:1});
+const nf0 = new Intl.NumberFormat("es-ES",{maximumFractionDigits:0});
+const daEsc = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = k => cssv("--c-"+k.toLowerCase()) || cssv("--"+k) || "#4a2c8f";
+
+function loadScript(src){
+  return new Promise((ok,ko)=>{const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=ko; document.head.appendChild(s);});
+}
+function initDatos(){
+  if(daLoading) return daLoading;
+  const get = u => fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  daLoading = Promise.all([
+    loadScript("https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js").catch(()=>loadScript("https://unpkg.com/chart.js@4.4.1/dist/chart.umd.js")).catch(()=>null),
+    get("data/datos_pais.json"), get("data/indicadores_bm.json")
+  ]).then(([,d,b])=>{
+    DA = d; BM = b;
+    if(window.Chart){ Chart.defaults.font.family = cssv("--body"); Chart.defaults.font.size = 13; Chart.defaults.color = cssv("--muted"); }
+    document.querySelectorAll(".da-switch button").forEach(btn=>btn.addEventListener("click",()=>{daPais=btn.dataset.pais; daRender();}));
+    daRender();
+  });
+  return daLoading;
+}
+
+/* Series del Banco Mundial */
+const serie = (code, iso) => (BM && BM.series[code] && BM.series[code].datos[iso]) || [];
+const last = (code, iso) => { const s = serie(code, iso); return s.length ? s[s.length-1] : null; };
+const bmLink = code => `https://data.worldbank.org/indicator/${code}?locations=${["GNB","CPV","AFW","SSF"].map(i=>(BM&&BM.iso2&&BM.iso2[i])||i).join("-")}`;
+const bmName = code => (BM && BM.series[code]) ? BM.series[code] : {nombre:code, unidad:"", fuente:""};
+
+function card(f, color){
+  const src = f.url ? `<a href="${daEsc(f.url)}" target="_blank" rel="noopener">${daEsc(f.fuente)}</a>` : daEsc(f.fuente);
+  return `<article class="da-card" style="--cc:${color}"><div class="v">${daEsc(f.cifra)}</div><div class="t">${daEsc(f.texto)}</div><div class="s">Fuente: ${src}</div></article>`;
+}
+
+let chartSeq = 0;
+function chartBox(title, unit, caption, table){
+  const id = "dach" + (++chartSeq);
+  return {id, html:`<figure class="da-chart"><h3>${daEsc(title)}</h3>${unit?`<div class="u">${daEsc(unit)}</div>`:""}<div class="cv"><canvas id="${id}" role="img" aria-label="${daEsc(title)}"></canvas></div><figcaption>${caption}</figcaption>${table?`<details><summary>Ver los datos</summary>${table}</details>`:""}</figure>`};
+}
+function tbl(head, rows){
+  return `<table><thead><tr>${head.map((h,i)=>`<th${i?' class="n"':""}>${daEsc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="n"':""}>${c==null?"—":(typeof c==="number"?nf.format(c):daEsc(c))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+const pending = [];
+function queue(fn){ pending.push(fn); }
+function opts(unit, pct, bar){
+  return {responsive:true, maintainAspectRatio:false, interaction:{mode:"index",intersect:false},
+    plugins:{legend:{position:"bottom",labels:{boxWidth:14,boxHeight:14,usePointStyle:true}},
+      tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y==null?"sin dato":nf.format(c.parsed.y)}${pct?" %":""}`}}},
+    scales:{y:{beginAtZero:true, max:pct?100:undefined, ticks:{callback:v=>nf0.format(v)+(pct?" %":"")}, grid:{color:"#ece7f6"}}, x:{grid:{display:false}, ticks:bar?{maxRotation:0, autoSkip:false, font:{size:small()?11:13}}:{maxRotation:0, autoSkip:true, maxTicksLimit:9}}}};
+}
+function wrap(s, n=18){
+  const out=[]; let cur="";
+  for(const w of String(s).split(" ")){ if((cur+" "+w).trim().length>n && cur){out.push(cur); cur=w;} else cur=(cur+" "+w).trim(); }
+  if(cur) out.push(cur); return out;
+}
+
+/* Línea temporal de un indicador para varios países */
+function lineChart(code, isos, title){
+  const m = bmName(code), pct = /%/.test(m.unidad);
+  const years = [...new Set(isos.flatMap(i=>serie(code,i).map(p=>p[0])))].sort((a,b)=>a-b);
+  if(!years.length) return "";
+  const box = chartBox(title||m.nombre, m.unidad,
+    `Fuente: Banco Mundial, World Development Indicators, a partir de datos de ${daEsc(m.fuente)}. <a href="${bmLink(code)}" target="_blank" rel="noopener">Ver la serie en el Banco Mundial</a>.`,
+    tbl(["Año",...isos.map(i=>ISO_N[i])], years.map(y=>[String(y),...isos.map(i=>{const p=serie(code,i).find(q=>q[0]===y); return p?p[1]:null;})])));
+  queue(()=>{
+    const el = document.getElementById(box.id); if(!el||!window.Chart) return;
+    daCharts.push(new Chart(el,{type:"line",data:{labels:years,datasets:isos.map(i=>({label:ISO_N[i],data:years.map(y=>{const p=serie(code,i).find(q=>q[0]===y);return p?p[1]:null;}),
+      borderColor:COL(i),backgroundColor:COL(i),borderWidth:i==="GNB"||i==="CPV"?3:2,borderDash:i==="SSF"?[6,4]:(i==="AFW"?[2,3]:[]),pointRadius:0,pointHoverRadius:4,spanGaps:true,tension:.2}))},options:opts(m.unidad,pct)}));
+  });
+  return box.html;
+}
+
+/* Barras: último dato de dos indicadores (p. ej. mujeres y hombres) por país */
+function pairChart(codeA, codeB, labA, labB, colA, colB, isos, title, unit){
+  const rows = isos.map(i=>{const a=last(codeA,i), b=last(codeB,i); return {i,a,b};}).filter(r=>r.a||r.b);
+  if(!rows.length) return "";
+  const pct = /%/.test(unit||"");
+  const lab = r => [ISO_S[r.i], `(${(r.a||r.b)[0]})`];
+  const box = chartBox(title, unit,
+    `Último año disponible para cada país, entre paréntesis. Fuente: Banco Mundial, World Development Indicators, a partir de datos de ${daEsc(bmName(codeA).fuente)}. <a href="${bmLink(codeA)}" target="_blank" rel="noopener">${daEsc(labA)}</a> · <a href="${bmLink(codeB)}" target="_blank" rel="noopener">${daEsc(labB)}</a>.`,
+    tbl(["País",labA,labB,"Año"], rows.map(r=>[ISO_N[r.i], r.a?r.a[1]:null, r.b?r.b[1]:null, String((r.a||r.b)[0])])));
+  queue(()=>{
+    const el = document.getElementById(box.id); if(!el||!window.Chart) return;
+    daCharts.push(new Chart(el,{type:"bar",data:{labels:rows.map(lab),datasets:[
+      {label:labA,data:rows.map(r=>r.a?r.a[1]:null),backgroundColor:colA,borderRadius:4},
+      {label:labB,data:rows.map(r=>r.b?r.b[1]:null),backgroundColor:colB,borderRadius:4}]},options:opts(unit,pct,true)}));
+  });
+  return box.html;
+}
+
+/* Gráfico hecho a mano a partir de una fuente bibliográfica */
+function curatedChart(g){
+  const pct = g.unidad === "%";
+  const box = chartBox(g.titulo, g.unidad==="%"?"Porcentaje":g.unidad, `Fuente: ${daEsc(g.fuente)}.`,
+    tbl(["",...g.series.map(s=>s.nombre)], g.categorias.map((c,k)=>[c,...g.series.map(s=>s.valores[k])])));
+  queue(()=>{
+    const el = document.getElementById(box.id); if(!el||!window.Chart) return;
+    daCharts.push(new Chart(el,{type:"bar",data:{labels:g.categorias.map(c=>wrap(c, small()?12:18)),datasets:g.series.map(s=>({label:s.nombre,data:s.valores,backgroundColor:COL(s.color),borderRadius:4}))},options:opts(g.unidad,pct,true)}));
+  });
+  return box.html;
+}
+
+function keyFig(code, iso, label, fmt){
+  const p = last(code, iso); if(!p) return "";
+  const r = last(code, "SSF");
+  const unit = /%/.test(bmName(code).unidad) ? " %" : "";
+  const v = fmt ? fmt(p[1]) : nf.format(p[1]) + unit;
+  const cmp = r && iso!=="SSF" && code!=="SP.POP.TOTL" ? ` · África Subsahariana: ${fmt?fmt(r[1]):nf.format(r[1])+unit} (${r[0]})` : "";
+  return `<div><b>${v}</b><span>${daEsc(label)} (${p[0]})${cmp}</span></div>`;
+}
+
+function daRender(){
+  daCharts.forEach(c=>c.destroy()); daCharts = []; pending.length = 0;
+  document.querySelectorAll(".da-switch button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.pais===daPais)));
+  const body = document.getElementById("da-body");
+  if(!DA){ body.innerHTML = '<p class="da-empty">No se han podido cargar los datos. Recarga la página en unos segundos.</p>'; return; }
+  let h = "";
+  const consult = BM && BM.consultado ? new Date(BM.consultado).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}) : "";
+  const bmNote = BM ? `<p class="da-note">Los gráficos con la etiqueta «Banco Mundial» usan los <a href="https://datatopics.worldbank.org/world-development-indicators/" target="_blank" rel="noopener">World Development Indicators</a>, que recogen datos de la UIT, la OIT, el Global Findex y el programa SDG7. Consulta: ${consult}. Para explorar más indicadores, visita el <a href="https://data360.worldbank.org/en/digital" target="_blank" rel="noopener">portal Data360 del Banco Mundial</a>. Las cifras de las fichas proceden de la fuente que se indica en cada una y pueden diferir de las del Banco Mundial por el año, la definición o el método.</p>`
+    : `<p class="da-note">Los gráficos del Banco Mundial aparecerán cuando la tarea automática descargue los datos.</p>`;
+
+  if(daPais === "cmp"){
+    const isos = ["GNB","CPV","AFW","SSF"];
+    h += `<section class="da-block"><h2>Conectividad</h2><div class="da-charts">`
+      + lineChart("IT.NET.USER.ZS", isos, "Uso de internet")
+      + lineChart("IT.CEL.SETS.P2", isos, "Líneas de telefonía móvil")
+      + lineChart("IT.NET.BBND.P2", isos, "Banda ancha fija")
+      + pairChart("EG.ELC.ACCS.UR.ZS","EG.ELC.ACCS.RU.ZS","Zonas urbanas","Zonas rurales",COL("c1"),COL("c2"),isos,"Acceso a la electricidad","% de la población de cada zona")
+      + `</div></section>`;
+    h += `<section class="da-block"><h2>Brecha de género</h2><div class="da-charts">`
+      + pairChart("IT.NET.USER.FE.ZS","IT.NET.USER.MA.ZS","Mujeres","Hombres",COL("mujer"),COL("hombre"),isos,"Uso de internet por sexo","% de mujeres y de hombres")
+      + pairChart("FX.OWN.TOTL.FE.ZS","FX.OWN.TOTL.MA.ZS","Mujeres","Hombres",COL("mujer"),COL("hombre"),isos,"Titularidad de una cuenta financiera o de dinero móvil","% de la población de 15 años o más")
+      + pairChart("SL.EMP.SELF.FE.ZS","SL.EMP.SELF.MA.ZS","Mujeres","Hombres",COL("mujer"),COL("hombre"),isos,"Trabajo por cuenta propia","% del empleo de cada sexo")
+      + pairChart("SL.TLF.CACT.FE.ZS","SL.TLF.CACT.MA.ZS","Mujeres","Hombres",COL("mujer"),COL("hombre"),isos,"Participación en el mercado laboral","% de la población de 15 años o más")
+      + `</div></section>`;
+    const ctx = DA.fichas.filter(f=>f.pais==="ssa");
+    if(ctx.length) h += `<section class="da-block"><h2>Contexto regional según la bibliografía</h2><div class="da-cards">${ctx.map(f=>card(f,cssv("--c-ssf"))).join("")}</div></section>`;
+    if(!BM) h = `<p class="da-empty">Los gráficos comparativos del Banco Mundial aparecerán cuando la tarea automática descargue los datos.</p>` + (ctx.length?`<section class="da-block"><h2>Contexto regional según la bibliografía</h2><div class="da-cards">${ctx.map(f=>card(f,cssv("--c-ssf"))).join("")}</div></section>`:"");
+  } else {
+    const iso = PAIS_ISO[daPais], color = COL(iso);
+    if(BM){
+      const keys = [
+        keyFig("IT.NET.USER.ZS", iso, "de la población usa internet"),
+        keyFig("IT.CEL.SETS.P2", iso, "líneas móviles por cada 100 habitantes", v=>nf0.format(v)),
+        keyFig("EG.ELC.ACCS.ZS", iso, "de la población tiene electricidad"),
+        keyFig("FX.OWN.TOTL.ZS", iso, "de las personas adultas tiene una cuenta"),
+        keyFig("SP.POP.TOTL", iso, "habitantes", v=>nf0.format(v)),
+        keyFig("NY.GDP.PCAP.CD", iso, "US$ de PIB por habitante", v=>nf0.format(v))
+      ].join("");
+      if(keys) h += `<section class="da-block"><h2>En cifras, según el Banco Mundial</h2><div class="da-key">${keys}</div></section>`;
+    }
+    for(const [tk, tn] of Object.entries(DA.temas)){
+      const fs = DA.fichas.filter(f=>f.pais===daPais && f.tema===tk);
+      let charts = DA.graficos.filter(g=>g.pais===daPais && g.tema===tk).map(curatedChart).join("");
+      if(BM && tk==="conectividad") charts += lineChart("IT.NET.USER.ZS",[iso,"AFW","SSF"],"Uso de internet: evolución");
+      if(BM && tk==="genero") charts += pairChart("IT.NET.USER.FE.ZS","IT.NET.USER.MA.ZS","Mujeres","Hombres",COL("mujer"),COL("hombre"),[iso,"AFW","SSF"],"Uso de internet por sexo","% de mujeres y de hombres");
+      if(!fs.length && !charts) continue;
+      h += `<section class="da-block"><h2>${daEsc(tn)}</h2>${fs.length?`<div class="da-cards">${fs.map(f=>card(f,color)).join("")}</div>`:""}${charts?`<div class="da-charts">${charts}</div>`:""}</section>`;
+    }
+    if(daPais==="gb") h += `<p class="da-note">Las fichas de Guinea-Bisáu recogen las cifras del marco contextual de la tesis doctoral de Estefanía Cano Belén (DIGITALPODER), con la fuente que cita cada una.</p>`;
+  }
+  body.innerHTML = h + bmNote;
+  pending.forEach(fn=>fn());
+}
 </script>
 
 </body>

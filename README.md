@@ -18,6 +18,20 @@ Para ver un cambio sin esperar a la hora siguiente, entra en la pestaña **Actio
 4. **Activar Pages.** *Settings* → *Pages* → *Source*: **GitHub Actions**.
 5. **Primera publicación.** *Actions* → *Actualizar y publicar el repositorio* → *Run workflow*. Al terminar, la web queda en `https://<usuario>.github.io/repositorio-digitalpoder/`.
 
+## PDF en acceso abierto
+
+Si un artículo tiene una versión legal y gratuita, su ficha muestra el botón **Descargar PDF**, que lleva al PDF del editor o de un repositorio institucional. La web no aloja copias de textos de terceros.
+
+La tarea automática busca en Crossref el DOI de las fichas que no lo tienen y consulta en Unpaywall si existe una versión abierta. Los resultados se guardan en `data/cache_doi.json` y `data/cache_oa.json`, y el acceso abierto se revisa cada 30 días. Ambos servicios piden un correo de contacto, que se configura en *Settings* → *Secrets and variables* → *Actions* → pestaña *Variables*, con el nombre `CONTACTO_EMAIL`. Sin esa variable, la web funciona igual pero no busca PDF nuevos.
+
+## Datos de digitalización
+
+La pestaña **Datos de digitalización** muestra cifras de Guinea-Bisáu y Cabo Verde y gráficos comparativos con África.
+
+- **Fichas y gráficos con fuente bibliográfica u oficial:** están en `data/datos_pais.json`. Cada ficha lleva el país (`gb`, `cv` o `ssa` para el contexto regional), el tema, la cifra, el texto, la fuente y el enlace. Para añadir o corregir una cifra, se edita ese archivo en GitHub (lápiz → *Commit changes*) y la web se vuelve a publicar sola.
+- **Indicadores del Banco Mundial:** `scripts/indicadores_bm.py` descarga de la API de los World Development Indicators el uso de internet (total y por sexo), las líneas móviles, la banda ancha, la electricidad, la titularidad de cuentas (Global Findex), el trabajo por cuenta propia y la participación laboral por sexo, para Guinea-Bisáu, Cabo Verde, África Occidental y Central y África Subsahariana. Se ejecuta en la tarea automática como mucho una vez por semana (o al pulsar *Run workflow*) y guarda `data/indicadores_bm.json`. Si la API falla, se conservan los datos anteriores.
+- Los gráficos usan Chart.js 4.4.1 (licencia MIT), que se carga desde jsDelivr. Si no carga, cada gráfico sigue ofreciendo sus datos en tabla («Ver los datos»).
+
 ## Reglas para que la actualización no se rompa
 
 - **Editar siempre el mismo archivo de Drive.** Si se sube una matriz nueva como archivo aparte, cambia el identificador y la web deja de actualizarse. Para sustituirla por una versión trabajada en local, usa *Gestionar versiones* → *Subir nueva versión* sobre el archivo existente.
@@ -34,6 +48,10 @@ Para ver un cambio sin esperar a la hora siguiente, entra en la pestaña **Actio
 | `data/repositorio.json` | Datos que lee la página; lo genera la tarea automática |
 | `data/referencias_complementarias.md` | 82 referencias verificadas con DOI. Las que aún no están en la matriz se añaden al catálogo. Cuando se incorporen a la matriz, este archivo se puede vaciar |
 | `scripts/build_data.py` | Convierte la matriz en `repositorio.json` y clasifica cada ficha por eje, ámbito geográfico, tipo e idioma |
+| `scripts/acceso_abierto.py` | Busca DOI en Crossref y versiones en acceso abierto en Unpaywall |
+| `scripts/indicadores_bm.py` | Descarga los indicadores del Banco Mundial para la pestaña de datos |
+| `data/datos_pais.json` | Fichas y gráficos de Guinea-Bisáu y Cabo Verde con su fuente |
+| `data/indicadores_bm.json` | Indicadores del Banco Mundial; lo genera la tarea automática |
 | `.github/workflows/actualizar.yml` | La tarea automática que descarga, convierte y publica |
 
 ## Probar en local
