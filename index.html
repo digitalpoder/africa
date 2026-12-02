@@ -132,7 +132,7 @@ ol.results{list-style:none;margin:0;padding:0;display:grid}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:8px;font-size:1rem;z-index:20}
 
 /* Fuentes */
-.fu-intro{max-width:70ch;color:var(--muted);margin:0 0 22px}
+.fu-intro{color:var(--muted);margin:0 0 22px}
 .fu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px 32px}
 .fu-group h2{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--accent);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .fu-group ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -142,7 +142,7 @@ ol.results{list-style:none;margin:0;padding:0;display:grid}
 
 /* Datos de digitalización */
 :root{--c-gnb:#c8102e; --c-cpv:#1f5fbf; --c-afw:#8f55d6; --c-ssf:#6b7280; --c-mujer:#c2367f; --c-hombre:#2f6f8f; --c1:#4a2c8f; --c2:#e8622a}
-.da-intro{max-width:72ch;color:var(--muted);margin:0 0 18px}
+.da-intro{color:var(--muted);margin:0 0 18px}
 .da-switch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
 .da-switch button{all:unset;cursor:pointer;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:.98rem;display:inline-flex;align-items:center;gap:8px}
 .da-switch button i{width:12px;height:12px;border-radius:50%;display:inline-block}
@@ -171,10 +171,10 @@ ol.results{list-style:none;margin:0;padding:0;display:grid}
 .da-key div{background:var(--soft);border-radius:8px;padding:12px 14px;display:grid;gap:2px}
 .da-key b{font-family:var(--display);font-size:1.35rem;font-weight:600;font-variant-numeric:tabular-nums}
 .da-key span{font-size:.88rem;color:var(--muted);line-height:1.35}
-.da-note{font-size:.9rem;color:var(--muted);max-width:80ch;border-top:1px solid var(--line);padding-top:14px}
+.da-note{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 
 /* Acerca */
-.about{max-width:70ch;display:grid;gap:18px}
+.about{display:grid;gap:18px}
 .about h2{font-family:var(--display);font-weight:600;font-size:1.4rem;margin:12px 0 0;color:var(--accent)}
 .about p{margin:0}
 .about ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
@@ -702,7 +702,6 @@ function daRender(){
       if(!fs.length && !charts) continue;
       h += `<section class="da-block"><h2>${daEsc(tn)}</h2>${fs.length?`<div class="da-cards">${fs.map(f=>card(f,color)).join("")}</div>`:""}${charts?`<div class="da-charts">${charts}</div>`:""}</section>`;
     }
-    if(daPais==="gb") h += `<p class="da-note">Las fichas de Guinea-Bisáu recogen las cifras del marco contextual de la tesis doctoral de Estefanía Cano Belén (DIGITALPODER), con la fuente que cita cada una.</p>`;
   }
   body.innerHTML = h + bmNote;
   pending.forEach(fn=>fn());
