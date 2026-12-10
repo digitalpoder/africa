@@ -192,11 +192,18 @@ ol.results{list-style:none;margin:0;padding:0;display:grid}
 .nw-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--soft);display:block}
 .nw-media img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
 .nw-card:hover .nw-media img,.nw-feature:hover .nw-media img{transform:scale(1.05)}
-.nw-ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.2}
-.nw-ph small{font-family:var(--body);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9;margin-bottom:6px}
-.nw-ph.gb{background:linear-gradient(135deg,#c8102e 0%,#d6304f 45%,#f2a531 100%)}
-.nw-ph.cv{background:linear-gradient(135deg,#1f5fbf 0%,#3d6fd0 50%,#f2a531 100%)}
-.nw-ph.otro{background:linear-gradient(135deg,#4a2c8f,#8f55d6)}
+.nw-src{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;color:var(--ink);background:radial-gradient(circle at 1px 1px,rgba(74,44,143,.13) 1px,transparent 0) 0 0/16px 16px,linear-gradient(160deg,var(--surface),var(--band))}
+.nw-src::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--c-ssf)}
+.nw-src.gb::after{background:var(--c-gnb)}.nw-src.cv::after{background:var(--c-cpv)}
+.nw-logo{position:relative;width:76px;height:76px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px rgba(74,44,143,.12);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.6rem;color:var(--accent);overflow:hidden}
+.nw-logo img{position:absolute!important;inset:14px!important;width:48px!important;height:48px!important;object-fit:contain!important;background:var(--surface);transform:none!important}
+.nw-src b{font-family:var(--display);font-weight:600;font-size:1.15rem;line-height:1.25;max-width:90%}
+.nw-src small{font-size:.85rem;color:var(--muted)}
+.nw-feature .nw-logo{width:104px;height:104px;font-size:2.1rem;border-radius:24px}
+.nw-feature .nw-logo img{inset:18px!important;width:68px!important;height:68px!important}
+.nw-feature .nw-src b{font-size:1.45rem}
+.nw-media img.nw-cap{object-position:top center}
+.nw-capnote{position:absolute;z-index:2;right:10px;bottom:10px;background:rgba(27,21,48,.78);color:#fff;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px}
 .nw-badge{position:absolute;z-index:2;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap}
 .nw-badge span{background:rgba(255,255,255,.94);color:var(--ink);font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
 .nw-badge span i{width:9px;height:9px;border-radius:50%}
@@ -776,12 +783,21 @@ function nwCorto(r, min, max){
   return out;
 }
 function nwNueva(f){ return f && (Date.now() - new Date(f+"T12:00:00").getTime()) < 8*864e5; }
+function nwDominio(u){ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return ""; } }
+function nwIniciales(m, dom){
+  const base = (m||dom||"?").replace(/\(.*?\)/g," ").trim();
+  const sig = base.match(/\b[A-ZÁÉÍÓÚ]{2,6}\b/);
+  if(sig) return sig[0].slice(0,4);
+  return base.split(/\s+/).filter(w=>w.length>2).slice(0,2).map(w=>w[0].toUpperCase()).join("") || base[0].toUpperCase();
+}
 function nwMedia(n, big){
-  const temas = (n.tema||"").split(/[;,]/).map(x=>x.trim()).filter(Boolean);
-  const ph = `<div class="nw-ph ${n.p}"><small>${nwEsc(NW_P[n.p]||n.pn||"")}</small>${nwEsc(temas[0]||"Noticia")}</div>`;
+  const dom = nwDominio(n.u);
+  const logo = dom ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<32)this.remove()" onerror="this.remove()">` : "";
+  const src = `<div class="nw-src ${n.p}"><span class="nw-logo">${nwEsc(nwIniciales(n.m, dom))}${logo}</span><b>${nwEsc(n.m||dom||"Noticia")}</b>${dom?`<small>${nwEsc(dom)}</small>`:""}</div>`;
   const badge = `<div class="nw-badge"><span><i style="background:var(--c-${n.p==="gb"?"gnb":n.p==="cv"?"cpv":"ssf"})"></i>${nwEsc(NW_P[n.p]||n.pn||"")}</span>${nwNueva(n.f)?'<span class="nw-new">Nueva</span>':""}</div>`;
-  const img = n.img ? `<img src="${nwEsc(n.img)}" alt="" loading="${big?"eager":"lazy"}" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
-  return `<a class="nw-media" href="${nwEsc(n.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${ph}${img}${badge}</a>`;
+  const cap = n.it === "cap";
+  const img = n.img ? `<img${cap?' class="nw-cap"':""} src="${nwEsc(n.img)}" alt="" loading="${big?"eager":"lazy"}" referrerpolicy="no-referrer" onerror="var c=this.nextElementSibling;if(c&&c.classList.contains('nw-capnote'))c.remove();this.remove()">${cap?'<span class="nw-capnote">Vista de la página</span>':""}` : "";
+  return `<a class="nw-media" href="${nwEsc(n.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${src}${img}${badge}</a>`;
 }
 function nwBody(n, big){
   const temas = (n.tema||"").split(/[;,]/).map(x=>x.trim()).filter(Boolean).slice(0,3);
