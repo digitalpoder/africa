@@ -34,11 +34,12 @@ La pestaña **Datos de digitalización** muestra cifras de Guinea-Bisáu y Cabo 
 
 ## Noticias
 
-La pestaña **Noticias** muestra las novedades de Guinea-Bisáu y Cabo Verde que el equipo registra en la hoja de Google «[GitHub] Noticias DIGITALPODER».
+La pestaña **Noticias** muestra las novedades de Guinea-Bisáu y Cabo Verde que el equipo registra en la hoja de Google «[GitHub] Noticias DIGITALPODER» (privada).
 
-- La tarea automática lee la hoja cada hora con `scripts/noticias.py` y genera `data/noticias.json`. La hoja tiene que estar compartida como *Cualquier persona con el enlace* → *Lector*.
+- La web no lee esa hoja directamente. Lee una copia pública, «Noticias DIGITALPODER – pública (web, no editar)», que trae de la hoja privada solo las columnas que se publican mediante una fórmula `IMPORTRANGE`. La copia se actualiza sola: no hay que tocarla. Las columnas internas no salen nunca de la hoja privada, que puede quedar en *Restringido*.
+- La tarea automática lee la copia pública cada hora con `scripts/noticias.py` y genera `data/noticias.json`.
 - La web solo muestra la fecha, el país, el título, el comienzo del mini resumen, los temas, el medio y el enlace. Las columnas internas (por qué visibilizarlo, datos clave, verificación, seguimiento) no se publican.
-- La foto sale de la columna **Imagen** si se añade una con un enlace a la foto; si no, de la imagen de previsualización de la propia noticia. La web enlaza la foto en su sitio original y no guarda copias. Si una noticia no tiene foto, se muestra un fondo con los colores del país y el tema.
+- La foto sale de la columna **Imagen** si se añade una en la hoja privada justo después de *Seguimiento* (columna N) con un enlace a la foto; si no, de la imagen de previsualización de la propia noticia. La web enlaza la foto en su sitio original y no guarda copias. Si una noticia no tiene foto, se muestra un fondo con los colores del país y el tema.
 - Para que una fila se publique basta con rellenar al menos el **Título**. Conviene no cambiar los nombres de las columnas Fecha noticia, Título, País, Tema/eje, Mini Resumen, Fuente/medio y Enlace.
 
 ## Reglas para que la actualización no se rompa
