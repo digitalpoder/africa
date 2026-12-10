@@ -19,7 +19,7 @@ import csv, datetime, html, io, json, os, pathlib, re, sys, time, urllib.parse, 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "noticias.json"
 CACHE = ROOT / "data" / "cache_noticias.json"
-SHEET_ID = os.environ.get("NOTICIAS_SHEET_ID", "").strip() or "1vy--Noh2eVB2xG-a4xKa3ZS3nKR9FVnh9yIB4suM6To"
+SHEET_ID = os.environ.get("NOTICIAS_SHEET_ID", "").strip() or "1b9Fpy9QqN4Nu1duF0k7Ql2XbJByv1JXrRQMgWeaL1jQ"
 CSV_URL = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv&gid=0"
 UA = ("Mozilla/5.0 (compatible; RepositorioDIGITALPODER/1.0; "
       "+https://github.com/digitalpoder/africa)")
