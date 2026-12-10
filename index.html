@@ -173,6 +173,49 @@ ol.results{list-style:none;margin:0;padding:0;display:grid}
 .da-key span{font-size:.88rem;color:var(--muted);line-height:1.35}
 .da-note{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 
+/* Noticias */
+.nw-intro{color:var(--muted);margin:0 0 18px}
+.nw-switch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.nw-switch button{all:unset;cursor:pointer;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:.98rem;display:inline-flex;align-items:center;gap:8px}
+.nw-switch button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.nw-switch button b{font-weight:400;color:var(--muted);font-size:.9rem}
+.nw-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.nw-switch button[aria-pressed="true"] b{color:var(--accent-ink)}
+.nw-switch button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.nw-feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 26px;box-shadow:0 6px 22px rgba(74,44,143,.08)}
+.nw-feature .nw-media{aspect-ratio:auto;min-height:320px}
+.nw-feature .nw-body{padding:26px 28px;gap:12px}
+.nw-feature h3{font-size:1.55rem}
+.nw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.nw-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease, box-shadow .25s ease}
+.nw-card:hover,.nw-card:focus-within{transform:translateY(-4px);box-shadow:0 12px 26px rgba(74,44,143,.14)}
+.nw-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--soft);display:block}
+.nw-media img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.nw-card:hover .nw-media img,.nw-feature:hover .nw-media img{transform:scale(1.05)}
+.nw-ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.2}
+.nw-ph small{font-family:var(--body);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9;margin-bottom:6px}
+.nw-ph.gb{background:linear-gradient(135deg,#c8102e 0%,#d6304f 45%,#f2a531 100%)}
+.nw-ph.cv{background:linear-gradient(135deg,#1f5fbf 0%,#3d6fd0 50%,#f2a531 100%)}
+.nw-ph.otro{background:linear-gradient(135deg,#4a2c8f,#8f55d6)}
+.nw-badge{position:absolute;z-index:2;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap}
+.nw-badge span{background:rgba(255,255,255,.94);color:var(--ink);font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.nw-badge span i{width:9px;height:9px;border-radius:50%}
+.nw-badge .nw-new{background:var(--focus);color:#fff}
+.nw-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.nw-meta{font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
+.nw-body h3{font-family:var(--display);font-weight:600;font-size:1.14rem;line-height:1.3;margin:0;color:var(--ink)}
+.nw-body h3 a{color:inherit;text-decoration:none}
+.nw-body h3 a:hover{color:var(--accent);text-decoration:underline}
+.nw-body p{margin:0;line-height:1.5}
+.nw-tags{display:flex;flex-wrap:wrap;gap:6px}
+.nw-tags span{font-size:.8rem;background:var(--accent-soft);color:var(--accent);padding:3px 9px;border-radius:999px;font-weight:700}
+.nw-foot{margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.nw-foot a{font-weight:700;color:var(--accent);white-space:nowrap}
+.nw-reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease, transform .5s ease}
+.nw-reveal.is-in{opacity:1;transform:none}
+@media (max-width:760px){.nw-feature{grid-template-columns:1fr}.nw-feature .nw-media{min-height:0;aspect-ratio:16/9}.nw-feature .nw-body{padding:18px}.nw-feature h3{font-size:1.25rem}}
+@media (prefers-reduced-motion:reduce){.nw-reveal{opacity:1;transform:none}}
+
 /* Acerca */
 .about{display:grid;gap:18px}
 .about h2{font-family:var(--display);font-weight:600;font-size:1.4rem;margin:12px 0 0;color:var(--accent)}
@@ -217,6 +260,7 @@ img{max-width:100%}
     <nav class="tabs" aria-label="Secciones">
       <a href="#catalogo" data-view="catalogo">Catálogo</a>
       <a href="#datos" data-view="datos">Datos de digitalización</a>
+      <a href="#noticias" data-view="noticias">Noticias</a>
       <a href="#fuentes" data-view="fuentes">Fuentes y bases de datos</a>
       <a href="#acerca" data-view="acerca">Acerca del repositorio</a>
     </nav>
@@ -282,6 +326,16 @@ img{max-width:100%}
         <button data-pais="cmp" aria-pressed="false"><i style="background:linear-gradient(90deg,var(--c-gnb) 50%,var(--c-cpv) 50%)"></i>Comparar con África</button>
       </div>
       <div id="da-body"><p class="da-empty">Cargando datos…</p></div>
+    </section>
+
+    <section id="v-noticias" hidden>
+      <p class="nw-intro">Novedades sobre digitalización, dinero móvil, regulación y economía en Guinea-Bisáu y Cabo Verde, seleccionadas por el equipo de DIGITALPODER. Cada noticia enlaza a su fuente original.</p>
+      <div class="nw-switch" role="group" aria-label="País">
+        <button data-np="todas" aria-pressed="true">Todas <b id="nw-n-todas"></b></button>
+        <button data-np="gb" aria-pressed="false"><i style="background:var(--c-gnb)"></i>Guinea-Bisáu <b id="nw-n-gb"></b></button>
+        <button data-np="cv" aria-pressed="false"><i style="background:var(--c-cpv)"></i>Cabo Verde <b id="nw-n-cv"></b></button>
+      </div>
+      <div id="nw-body"><p class="da-empty">Cargando noticias…</p></div>
     </section>
 
     <section id="v-fuentes" hidden>
@@ -521,10 +575,11 @@ $("#foot").textContent = `${R.length} referencias y ${DATA.fuentes.length} fuent
 
 // Vistas
 function route(){
-  const VIEWS = ["catalogo","datos","fuentes","acerca"];
+  const VIEWS = ["catalogo","datos","noticias","fuentes","acerca"];
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "catalogo";
   VIEWS.forEach(k=>{$("#v-"+k).hidden = k!==v;});
   if(v==="datos") initDatos();
+  if(v==="noticias") initNoticias();
   document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.dataset.view===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
 }
 window.addEventListener("hashchange",route); route(); render();
@@ -708,5 +763,62 @@ function daRender(){
 }
 </script>
 
+<script>
+/* ---------- Noticias ---------- */
+let NW = null, nwPais = "todas", nwLoading = null, nwObs = null;
+const NW_P = {gb:"Guinea-Bisáu", cv:"Cabo Verde"};
+const nwEsc = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nwFecha = f => f ? new Date(f+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}) : "";
+function nwCorto(r, min, max){
+  const fr = (r||"").split(/(?<=[.!?])\s+/); let out = "";
+  for(const x of fr){ if(out.length >= min) break; out = (out ? out+" " : "") + x; }
+  if(out.length > max){ out = out.slice(0, max).replace(/\s+\S*$/,"") + "…"; }
+  return out;
+}
+function nwNueva(f){ return f && (Date.now() - new Date(f+"T12:00:00").getTime()) < 8*864e5; }
+function nwMedia(n, big){
+  const temas = (n.tema||"").split(/[;,]/).map(x=>x.trim()).filter(Boolean);
+  const ph = `<div class="nw-ph ${n.p}"><small>${nwEsc(NW_P[n.p]||n.pn||"")}</small>${nwEsc(temas[0]||"Noticia")}</div>`;
+  const badge = `<div class="nw-badge"><span><i style="background:var(--c-${n.p==="gb"?"gnb":n.p==="cv"?"cpv":"ssf"})"></i>${nwEsc(NW_P[n.p]||n.pn||"")}</span>${nwNueva(n.f)?'<span class="nw-new">Nueva</span>':""}</div>`;
+  const img = n.img ? `<img src="${nwEsc(n.img)}" alt="" loading="${big?"eager":"lazy"}" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+  return `<a class="nw-media" href="${nwEsc(n.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${ph}${img}${badge}</a>`;
+}
+function nwBody(n, big){
+  const temas = (n.tema||"").split(/[;,]/).map(x=>x.trim()).filter(Boolean).slice(0,3);
+  return `<div class="nw-body">
+    <div class="nw-meta"><time datetime="${nwEsc(n.f)}">${nwFecha(n.f)}</time></div>
+    <h3><a href="${nwEsc(n.u)}" target="_blank" rel="noopener">${nwEsc(n.t)}</a></h3>
+    <p>${nwEsc(nwCorto(n.r, big?220:120, big?380:230))}</p>
+    ${temas.length?`<div class="nw-tags">${temas.map(t=>`<span>${nwEsc(t)}</span>`).join("")}</div>`:""}
+    <div class="nw-foot"><span>${nwEsc(n.m)}</span>${n.u?`<a href="${nwEsc(n.u)}" target="_blank" rel="noopener">Leer la noticia ↗</a>`:""}</div>
+  </div>`;
+}
+function initNoticias(){
+  if(nwLoading) return nwLoading;
+  nwLoading = fetch("data/noticias.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+    NW = d && d.noticias ? d.noticias : null;
+    document.querySelectorAll(".nw-switch button").forEach(b=>b.addEventListener("click",()=>{nwPais=b.dataset.np; nwRender();}));
+    nwRender();
+  });
+  return nwLoading;
+}
+function nwRender(){
+  const body = document.getElementById("nw-body");
+  document.querySelectorAll(".nw-switch button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.np===nwPais)));
+  if(!NW || !NW.length){ body.innerHTML = '<p class="da-empty">Todavía no hay noticias publicadas.</p>'; return; }
+  ["todas","gb","cv"].forEach(k=>{const el=document.getElementById("nw-n-"+k); if(el) el.textContent = k==="todas"?NW.length:NW.filter(n=>n.p===k).length;});
+  const lst = NW.filter(n=>nwPais==="todas" || n.p===nwPais);
+  if(!lst.length){ body.innerHTML = '<p class="da-empty">No hay noticias de este país todavía.</p>'; return; }
+  const [first, ...rest] = lst;
+  body.innerHTML = `<article class="nw-feature nw-reveal">${nwMedia(first,true)}${nwBody(first,true)}</article>`
+    + (rest.length ? `<div class="nw-grid">${rest.map(n=>`<article class="nw-card nw-reveal">${nwMedia(n,false)}${nwBody(n,false)}</article>`).join("")}</div>` : "");
+  const els = body.querySelectorAll(".nw-reveal");
+  if(nwObs) nwObs.disconnect();
+  if("IntersectionObserver" in window){
+    nwObs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("is-in"); nwObs.unobserve(e.target);} }),{rootMargin:"0px 0px -40px 0px"});
+    els.forEach((el,i)=>{ el.style.transitionDelay = Math.min(i,6)*60+"ms"; nwObs.observe(el); });
+  } else els.forEach(el=>el.classList.add("is-in"));
+}
+</script>
 </body>
 </html>

@@ -32,6 +32,15 @@ La pestaña **Datos de digitalización** muestra cifras de Guinea-Bisáu y Cabo 
 - **Indicadores del Banco Mundial:** `scripts/indicadores_bm.py` descarga de la API de los World Development Indicators el uso de internet (total y por sexo), las líneas móviles, la banda ancha, la electricidad, la titularidad de cuentas (Global Findex), el trabajo por cuenta propia y la participación laboral por sexo, para Guinea-Bisáu, Cabo Verde, África Occidental y Central y África Subsahariana. Se ejecuta en la tarea automática como mucho una vez por semana (o al pulsar *Run workflow*) y guarda `data/indicadores_bm.json`. Si la API falla, se conservan los datos anteriores.
 - Los gráficos usan Chart.js 4.4.1 (licencia MIT), que se carga desde jsDelivr. Si no carga, cada gráfico sigue ofreciendo sus datos en tabla («Ver los datos»).
 
+## Noticias
+
+La pestaña **Noticias** muestra las novedades de Guinea-Bisáu y Cabo Verde que el equipo registra en la hoja de Google «[GitHub] Noticias DIGITALPODER».
+
+- La tarea automática lee la hoja cada hora con `scripts/noticias.py` y genera `data/noticias.json`. La hoja tiene que estar compartida como *Cualquier persona con el enlace* → *Lector*.
+- La web solo muestra la fecha, el país, el título, el comienzo del mini resumen, los temas, el medio y el enlace. Las columnas internas (por qué visibilizarlo, datos clave, verificación, seguimiento) no se publican.
+- La foto sale de la columna **Imagen** si se añade una con un enlace a la foto; si no, de la imagen de previsualización de la propia noticia. La web enlaza la foto en su sitio original y no guarda copias. Si una noticia no tiene foto, se muestra un fondo con los colores del país y el tema.
+- Para que una fila se publique basta con rellenar al menos el **Título**. Conviene no cambiar los nombres de las columnas Fecha noticia, Título, País, Tema/eje, Mini Resumen, Fuente/medio y Enlace.
+
 ## Reglas para que la actualización no se rompa
 
 - **Editar siempre el mismo archivo de Drive.** Si se sube una matriz nueva como archivo aparte, cambia el identificador y la web deja de actualizarse. Para sustituirla por una versión trabajada en local, usa *Gestionar versiones* → *Subir nueva versión* sobre el archivo existente.
@@ -49,6 +58,7 @@ La pestaña **Datos de digitalización** muestra cifras de Guinea-Bisáu y Cabo 
 | `data/referencias_complementarias.md` | 82 referencias verificadas con DOI. Las que aún no están en la matriz se añaden al catálogo. Cuando se incorporen a la matriz, este archivo se puede vaciar |
 | `scripts/build_data.py` | Convierte la matriz en `repositorio.json` y clasifica cada ficha por eje, ámbito geográfico, tipo e idioma |
 | `scripts/acceso_abierto.py` | Busca DOI en Crossref y versiones en acceso abierto en Unpaywall |
+| `scripts/noticias.py` | Lee la hoja de noticias y busca la foto de cada noticia |
 | `scripts/indicadores_bm.py` | Descarga los indicadores del Banco Mundial para la pestaña de datos |
 | `data/datos_pais.json` | Fichas y gráficos de Guinea-Bisáu y Cabo Verde con su fuente |
 | `data/indicadores_bm.json` | Indicadores del Banco Mundial; lo genera la tarea automática |
