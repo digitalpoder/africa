@@ -79,12 +79,17 @@ jobs:
             python scripts/indicadores_bm.py
           fi
 
+      - name: Leer la hoja de noticias
+        continue-on-error: true   # si la hoja no está compartida o falla, la web sigue con las noticias anteriores
+        run: python scripts/noticias.py
+
       - name: Guardar los datos en el repositorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data/repositorio.json data/cache_doi.json data/cache_oa.json
           if [ -f data/indicadores_bm.json ]; then git add data/indicadores_bm.json; fi
+          for f in data/noticias.json data/cache_noticias.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then
             echo "Nada que guardar"
           else
@@ -102,7 +107,7 @@ jobs:
           fi
           BASE="https://digitalpoder.github.io/africa/data"
           igual() { curl -sSfL --retry 3 -o /tmp/en_linea.json "$BASE/$1" && cmp -s /tmp/en_linea.json "data/$1"; }
-          if igual repositorio.json && { [ ! -f data/indicadores_bm.json ] || igual indicadores_bm.json; }; then
+          if igual repositorio.json && { [ ! -f data/indicadores_bm.json ] || igual indicadores_bm.json; } && { [ ! -f data/noticias.json ] || igual noticias.json; }; then
             echo "hacer=false" >> "$GITHUB_OUTPUT"; echo "La web ya está al día: no se publica"
           else
             echo "hacer=true" >> "$GITHUB_OUTPUT"; echo "La web no coincide con la matriz: se publica"
