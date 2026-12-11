@@ -809,10 +809,61 @@ function nwBody(n, big){
     <div class="nw-foot"><span>${nwEsc(n.m)}</span>${n.u?`<a href="${nwEsc(n.u)}" target="_blank" rel="noopener">Leer la noticia ↗</a>`:""}</div>
   </div>`;
 }
+// La web lee la hoja pública de noticias en directo; data/noticias.json aporta las fotos ya buscadas
+// y sirve de respaldo si la hoja no responde.
+const NW_HOJA = "https://docs.google.com/spreadsheets/d/1b9Fpy9QqN4Nu1duF0k7Ql2XbJByv1JXrRQMgWeaL1jQ/gviz/tq?tqx=out:csv&gid=0";
+function nwCSV(t){
+  const rows=[]; let row=[], f="", q=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){ row.push(f); f=""; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&t[i+1]==='\n') i++; row.push(f); rows.push(row); row=[]; f=""; }
+    else f+=c;
+  }
+  if(f||row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+function nwNorm(s){ return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); }
+function nwPaisCod(s){ const n=nwNorm(s); return /guin|bissau|bisau/.test(n)?"gb":/cabo|cape/.test(n)?"cv":"otro"; }
+function nwFechaIso(s){
+  s=(s||"").trim(); let m;
+  if((m=s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/))) return `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;
+  if((m=s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{2,4})$/))) return `${m[3].length===2?"20"+m[3]:m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+  return "";
+}
+function nwDeHoja(t, base){
+  const rows=nwCSV(t); if(rows.length<2) return null;
+  const head=rows[0].map(nwNorm);
+  const col=(...ns)=>head.findIndex(h=>ns.some(n=>h.startsWith(nwNorm(n))));
+  const iT=col("titulo"); if(iT<0) return null;
+  const iF=col("fecha noticia","fecha"), iP=col("pais"), iTe=col("tema"), iR=col("mini resumen","resumen"),
+        iM=col("fuente","medio"), iU=col("enlace","link","url"), iI=col("imagen","foto");
+  const prev={}; (base||[]).forEach(n=>{ if(n.u) prev[n.u]=n; prev["t:"+n.t]=n; });
+  const v=(r,i)=>i<0?"":(r[i]||"").trim();
+  const out=[];
+  rows.slice(1).forEach(r=>{
+    const t=v(r,iT); if(!t) return;
+    const u=v(r,iU), img=v(r,iI), old=prev[u]||prev["t:"+t]||{};
+    const hoja=/^https?:/.test(img);
+    out.push({f:nwFechaIso(v(r,iF)), t, p:nwPaisCod(v(r,iP)), pn:v(r,iP), tema:v(r,iTe), r:v(r,iR), m:v(r,iM),
+      u:/^https?:/.test(u)?u:"", img:hoja?img:(old.u===u?old.img||"":""), it:hoja?"hoja":(old.u===u?old.it||"":"")});
+  });
+  return out.sort((a,b)=>b.f.localeCompare(a.f));
+}
 function initNoticias(){
   if(nwLoading) return nwLoading;
-  nwLoading = fetch("data/noticias.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
-    NW = d && d.noticias ? d.noticias : null;
+  const json = fetch("data/noticias.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const hoja = Promise.race([
+    fetch(NW_HOJA,{cache:"no-store"}).then(r=>r.ok?r.text():null),
+    new Promise(r=>setTimeout(()=>r(null),6000))
+  ]).catch(()=>null);
+  nwLoading = Promise.all([json,hoja]).then(([d,t])=>{
+    const base = d && d.noticias ? d.noticias : null;
+    let vivo = null;
+    try{ vivo = t ? nwDeHoja(t, base) : null; }catch(e){ vivo = null; }
+    NW = vivo && vivo.length ? vivo : base;
     document.querySelectorAll(".nw-switch button").forEach(b=>b.addEventListener("click",()=>{nwPais=b.dataset.np; nwRender();}));
     nwRender();
   });
