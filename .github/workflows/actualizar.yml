@@ -70,7 +70,8 @@ jobs:
           EOF
 
       - name: Descargar indicadores del Banco Mundial
-        continue-on-error: true   # si la API falla, la web sigue con los datos anteriores
+        continue-on-error: true
+        timeout-minutes: 8   # si la API falla, la web sigue con los datos anteriores
         run: |
           # Como mucho una descarga por semana; con «Run workflow» se fuerza.
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
@@ -94,7 +95,11 @@ jobs:
             echo "Nada que guardar"
           else
             git commit -m "Actualiza datos desde la matriz bibliográfica"
-            git push
+            # Si alguien subió un cambio mientras tanto, se incorpora y se reintenta
+            for i in 1 2 3; do
+              git push && break
+              git pull --rebase -q || { git rebase --abort; exit 1; }
+            done
           fi
 
       - name: Comprobar si hay que publicar
