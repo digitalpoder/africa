@@ -16,6 +16,7 @@ from acceso_abierto import enriquecer
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "repositorio.json"
 EXTRA = ROOT / "data" / "referencias_complementarias.md"
+COMPLETAR = ROOT / "data" / "fuentes_completar.json"  # datos para fuentes que la matriz deja en blanco
 
 # Hojas de la matriz -> número de eje (se buscan por el comienzo del nombre)
 SHEETS = [("eje tecnol", 1), ("emprendimiento", 2), ("compatibilidad", 3),
@@ -185,6 +186,13 @@ def main(path):
             v = [cell(x) for x in list(row)[:5]] + [""] * 5
             if any(v[:5]):
                 rows.append(dict(n=v[0], t=v[1], i=v[2], tm=v[3], u=v[4]))
+    if COMPLETAR.exists():
+        extra = {norm(k): v for k, v in json.loads(COMPLETAR.read_text(encoding="utf-8")).items()
+                 if not k.startswith("_")}
+        for f in rows:
+            for campo, valor in extra.get(norm(f["n"]), {}).items():
+                if not f.get(campo):
+                    f[campo] = valor
     for f in rows + fuentes_extra:
         key = f["u"].rstrip("/").lower() or norm(f["n"])
         if not f["n"] or key in seen or (not f["u"] and not f["tm"] and any(norm(f["n"]) in norm(g["n"]) for g in rows if g is not f)):
