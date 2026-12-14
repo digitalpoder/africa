@@ -1,0 +1,26 @@
+{
+  "_nota": "Completa los datos de las fuentes que en la hoja «Documentación» de la matriz están sin rellenar. Solo se usan los campos vacíos: lo que esté en la matriz siempre tiene prioridad. Claves: i = idioma, tm = temas, u = enlace.",
+  "Teknokultura. Revista de Cultura Digital y Movimientos": {
+    "tm": "Cultura digital, tecnopolítica, movimientos sociales",
+    "u": "https://revistas.ucm.es/index.php/TEKN"
+  },
+  "Africa Confluence": {
+    "i": "Multilingüe",
+    "tm": "Estudios africanos y diáspora, perspectiva decolonial",
+    "u": "https://revistascientificas.us.es/index.php/AFC"
+  },
+  "Revista de Estudios Africanos (REA)": {
+    "tm": "Estudios africanos, ciencias sociales y humanidades",
+    "u": "https://revistas.uam.es/reauam"
+  },
+  "JENdA: A Journal of Culture and African Women Studies": {
+    "i": "Inglés",
+    "tm": "Estudios de las mujeres africanas, género, cultura",
+    "u": "https://www.africaknowledgeproject.org/index.php/jenda"
+  },
+  "Reviews in Digital Humanities": {
+    "i": "Inglés",
+    "tm": "Humanidades digitales, reseñas de proyectos",
+    "u": "https://reviewsindh.pubpub.org/"
+  }
+}
