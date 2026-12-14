@@ -1,6 +1,7 @@
 {
   "_nota": "Completa los datos de las fuentes que en la hoja «Documentación» de la matriz están sin rellenar. Solo se usan los campos vacíos: lo que esté en la matriz siempre tiene prioridad. Claves: i = idioma, tm = temas, u = enlace.",
   "Teknokultura. Revista de Cultura Digital y Movimientos": {
+    "i": "Español",
     "tm": "Cultura digital, tecnopolítica, movimientos sociales",
     "u": "https://revistas.ucm.es/index.php/TEKN"
   },
@@ -10,6 +11,7 @@
     "u": "https://revistascientificas.us.es/index.php/AFC"
   },
   "Revista de Estudios Africanos (REA)": {
+    "i": "Español",
     "tm": "Estudios africanos, ciencias sociales y humanidades",
     "u": "https://revistas.uam.es/reauam"
   },
