@@ -13,10 +13,8 @@
 },
 "http://kabuverdi.cv/noticias/42680": {
 "fecha": "2026-12-17",
-"img": "",
-"intentos": 1,
-"pendiente": true,
-"tipo": "",
+"img": "https://kabuverdi.cv/noticias/42680/opengraph-image?c9f05fd323f0e643",
+"tipo": "og",
 "v": 2
 },
 "https://360angola.com/world/africa/guinea-bissau-deposed-embalo-announces-2027-return-2028-presidential-bid/": {
@@ -111,10 +109,8 @@
 },
 "https://kabuverdi.cv/noticias/42637": {
 "fecha": "2026-12-17",
-"img": "",
-"intentos": 1,
-"pendiente": true,
-"tipo": "",
+"img": "https://kabuverdi.cv/noticias/42637/opengraph-image?c9f05fd323f0e643",
+"tipo": "og",
 "v": 2
 },
 "https://noticiasdonorte.publ.cv/26304/sao-vicente-e-o-terceiro-concelho-com-maior-presenca-de-imigrantes-em-cabo-verde/": {
