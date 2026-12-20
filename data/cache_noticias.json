@@ -89,9 +89,21 @@
 "tipo": "og",
 "v": 2
 },
+"https://angnoticias.blogspot.com/2026/12/dia-internacional-de-migrantes-governo.html": {
+"fecha": "2026-12-20",
+"img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifn3lR3YviKVMoXMx8vr9e9ZAbxRk70H4WPFLg4sAhTZgkmoR4-wc7AlBqM315MVtXUraHN7cKGWfwk-cuTI3ugqEEZ6eHRgVpVJqYaHihJ2p3lBJsX0qlT00n_DZaCtGHVGFzm_dsXTmirNDAdUc5BAHFkA5thGW5knUuKccSYA1gQ4bT9MCntg4rMQH2/w1200-h630-p-k-no-nu/Foto%20Dia%20Inrnacional%20de%20Migra%C3%A7%C3%A3o.jpg",
+"tipo": "og",
+"v": 2
+},
 "https://angnoticias.blogspot.com/2026/12/financas-governo-preve-encerrar-mais-de.html": {
 "fecha": "2026-12-11",
 "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjaAMHe6OwTfrziCoWhVbdHtMBVhjG0Hw5LL2w0hWoG-fBTY1eKsaRvjICEmGKYmKAWYT0Y0TkDv2Hleedvo-_dKCPEb2qJUu_8XxzNSsAX57VNYkZ1_9TR_Sz77Fy5K_qg_c8hjvo9bJiezG1dz-nXrDmWJ-UWrUC4kuSRK_GK-c2MmFcS1f168FG1Ycb7/w1200-h630-p-k-no-nu/Foto%20Contas%20do%20Tesouro.jpeg",
+"tipo": "og",
+"v": 2
+},
+"https://angnoticias.blogspot.com/2026/12/politica-cnt-satisfeito-com-balanco-de.html": {
+"fecha": "2026-12-20",
+"img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhfy810t6s0IQVxswhMdvBKfwkgCHMmCt0TMxgKEXc3Nqw8ljdRtndUQXrL3pRdw0oi8YmsmuIA-P9uZLXrU8gOkajfv1xtIRBAdFWsfKMlJ3RNm1lsj8A_AT5XMSTDHJqyFpT3-_Aq2OIK9RKYB2P5VewQmuG1m0YHLT9mJ72I61F6GAaJeKOEdO7zKVit/w1200-h630-p-k-no-nu/Foto%20CNT.jpg",
 "tipo": "og",
 "v": 2
 },
@@ -119,9 +131,21 @@
 "tipo": "foto",
 "v": 2
 },
+"https://cabo-verde.cv/cape-verde-industrial-production-surges-8-6-in-q3-2026/": {
+"fecha": "2026-12-20",
+"img": "https://cabo-verde.cv/wp-content/uploads/2026/12/article-image-1797343226795-900x500.jpg",
+"tipo": "foto",
+"v": 2
+},
 "https://cabo-verde.cv/cape-verde-launches-transport-connectivity-observatory/": {
 "fecha": "2026-12-18",
 "img": "https://cabo-verde.cv/wp-content/uploads/2026/12/article-image-1797462029467-900x500.jpg",
+"tipo": "foto",
+"v": 2
+},
+"https://cabo-verde.cv/guinea-bissau-pm-pledges-return-of-portuguese-media-outlets/": {
+"fecha": "2026-12-20",
+"img": "https://cabo-verde.cv/wp-content/uploads/2026/12/article-image-1797613227237-900x500.jpg",
 "tipo": "foto",
 "v": 2
 },
@@ -173,6 +197,14 @@
 "tipo": "og",
 "v": 2
 },
+"https://newsdepo.com/news/2208384": {
+"fecha": "2026-12-20",
+"img": "",
+"intentos": 1,
+"pendiente": true,
+"tipo": "",
+"v": 2
+},
 "https://noticiasdonorte.publ.cv/26304/sao-vicente-e-o-terceiro-concelho-com-maior-presenca-de-imigrantes-em-cabo-verde/": {
 "fecha": "2026-12-12",
 "img": "https://noticiasdonorte.publ.cv/wp-content/uploads/2025/07/Sao-vicente-1.jpeg",
@@ -195,6 +227,12 @@
 "fecha": "2026-12-11",
 "img": "https://minhawebradio.com/contents/27614/posts/953066ad0b380f8f139f754e640c14e5_27614_1796886923.webp",
 "tipo": "og",
+"v": 2
+},
+"https://tacgii.com/2026/12/19/19-12-2026-cape-verde-the-abrace-iscee-project-will-be-launched-in-january-2027-to-support-students-with-unpaid-tuition-fees/": {
+"fecha": "2026-12-20",
+"img": "https://tacgii.com/wp-content/uploads/2026/12/Eder_Tavares_ISCEE_c479bfb936.jpg",
+"tipo": "foto",
 "v": 2
 },
 "https://vozdoarchipelago.cv/noticias/banco-do-tesouro-promete-simplificar-operacoes-financeiras-do-estado/": {
@@ -230,6 +268,12 @@
 "https://vozdoarchipelago.cv/noticias/sisp-reforca-seguranca-apos-incidente-informatico/": {
 "fecha": "2026-12-10",
 "img": "https://vozdoarchipelago.cv/wp-content/uploads/2026/12/Fotos-VA-Noticias_site-14.png",
+"tipo": "og",
+"v": 2
+},
+"https://vozdoarchipelago.cv/noticias/ucid-questiona-suspensao-da-cabo-verde-ocean-week/": {
+"fecha": "2026-12-20",
+"img": "https://vozdoarchipelago.cv/wp-content/uploads/2026/12/Fotos-VA-Noticias_site-2026-12-17T125020.738.png",
 "tipo": "og",
 "v": 2
 },
