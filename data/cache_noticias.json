@@ -199,10 +199,8 @@
 },
 "https://newsdepo.com/news/2208384": {
 "fecha": "2026-12-20",
-"img": "",
-"intentos": 1,
-"pendiente": true,
-"tipo": "",
+"img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fnewsdepo.com%2Fnews%2F2208384?w=1200&h=750",
+"tipo": "cap",
 "v": 2
 },
 "https://noticiasdonorte.publ.cv/26304/sao-vicente-e-o-terceiro-concelho-com-maior-presenca-de-imigrantes-em-cabo-verde/": {
