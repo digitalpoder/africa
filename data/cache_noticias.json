@@ -143,6 +143,12 @@
 "tipo": "foto",
 "v": 2
 },
+"https://cabo-verde.cv/eu-grants-e6-5-million-to-boost-cape-verde-development/": {
+"fecha": "2026-12-21",
+"img": "https://cabo-verde.cv/wp-content/uploads/2026/12/article-image-1797436826627-900x500.png",
+"tipo": "foto",
+"v": 2
+},
 "https://cabo-verde.cv/guinea-bissau-pm-pledges-return-of-portuguese-media-outlets/": {
 "fecha": "2026-12-20",
 "img": "https://cabo-verde.cv/wp-content/uploads/2026/12/article-image-1797613227237-900x500.jpg",
@@ -188,6 +194,12 @@
 "https://kabuverdi.cv/noticias/42637": {
 "fecha": "2026-12-17",
 "img": "https://kabuverdi.cv/noticias/42637/opengraph-image?c9f05fd323f0e643",
+"tipo": "og",
+"v": 2
+},
+"https://kabuverdi.cv/noticias/42976": {
+"fecha": "2026-12-21",
+"img": "https://kabuverdi.cv/noticias/42976/opengraph-image?c9f05fd323f0e643",
 "tipo": "og",
 "v": 2
 },
@@ -245,6 +257,12 @@
 "tipo": "og",
 "v": 2
 },
+"https://vozdoarchipelago.cv/noticias/governo-vai-investir-420-mil-contos-na-requalificacao-de-praia-baixo/": {
+"fecha": "2026-12-21",
+"img": "https://vozdoarchipelago.cv/wp-content/uploads/2026/12/Fotos-VA-Noticias_site-2026-12-20T112007.577.png",
+"tipo": "og",
+"v": 2
+},
 "https://vozdoarchipelago.cv/noticias/lavagem-de-capitais-e-terrorismo-nova-lei-aprovada-na-generalidade/": {
 "fecha": "2026-12-19",
 "img": "https://vozdoarchipelago.cv/wp-content/uploads/2025/07/Assembleia-Nacional-CV.jpg",
@@ -287,9 +305,21 @@
 "tipo": "og",
 "v": 2
 },
+"https://www.alamareport.com/issues/2026-12-20/guinea-bissau/": {
+"fecha": "2026-12-21",
+"img": "https://www.alamareport.com/assets/og.png",
+"tipo": "og",
+"v": 2
+},
 "https://www.alamareport.com/stories/guinea-bissaus-average-bank-lending-rate-rises-to-8-31-percent/": {
 "fecha": "2026-12-12",
 "img": "https://www.alamareport.com/assets/stories/guinea-bissaus-average-bank-lending-rate-rises-to-8-31-percent-en.png",
+"tipo": "og",
+"v": 2
+},
+"https://www.alamareport.com/stories/guinea-bissaus-three-year-bond-yield-rises-to-8-29-percent-at-auction/": {
+"fecha": "2026-12-21",
+"img": "https://www.alamareport.com/assets/stories/guinea-bissaus-three-year-bond-yield-rises-to-8-29-percent-at-auction-en.png",
 "tipo": "og",
 "v": 2
 },
@@ -341,6 +371,12 @@
 "tipo": "og",
 "v": 2
 },
+"https://www.capitalnews.gw/noticia/2127-bissau-lidera-denuncias-de-violencia-baseada-no-genero-com-15-casos-em-2026": {
+"fecha": "2026-12-21",
+"img": "https://www.capitalnews.gw/storage/article/bufzxsF0zfzLjUNgmUax7gOcnfStJNcKfnTziYMq.jpg",
+"tipo": "og",
+"v": 2
+},
 "https://www.ccs.org.cv/index.php/pt/blog/ccs-entrega-certificados-a-mais-de-700-empreendedores-no-ambito-do-servico-integrado-de-apoio-a-formalizacao": {
 "fecha": "2026-12-19",
 "img": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.ccs.org.cv%2Findex.php%2Fpt%2Fblog%2Fccs-entrega-certificados-a-mais-de-700-empreendedores-no-ambito-do-servico-integrado-de-apoio-a-formalizacao?w=1200&h=750",
@@ -363,6 +399,12 @@
 "fecha": "2026-12-18",
 "img": "https://www.frontex.europa.eu/thumb/Images_News/2026/DSC06032.prop_750x.777ba3721e.jpg",
 "tipo": "foto",
+"v": 2
+},
+"https://www.governo.cv/governo-propoe-plano-estrategico-de-seguranca-interna-2027-2031-assente-na-prevencao-inovacao-e-participacao-de-toda-a-sociedade/": {
+"fecha": "2026-12-21",
+"img": "https://www.governo.cv/wp-content/uploads/2026/12/GCI06425-scaled.jpg",
+"tipo": "og",
 "v": 2
 },
 "https://www.imf.org/en/publications/cr/issues/2026/12/09/guinea-bissau-twelfth-review-under-the-extended-credit-facility-arrangement-press-release-581624": {
