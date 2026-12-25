@@ -23,6 +23,12 @@
 "tipo": "og",
 "v": 2
 },
+"https://360angola.com/economy/cape-verde-import-prices-surge-33-9-year-on-year-in-november/": {
+"fecha": "2026-12-25",
+"img": "https://360angola.com/wp-content/uploads/2025/11/salario-custo-de-vida.jpeg",
+"tipo": "og",
+"v": 2
+},
 "https://360angola.com/world/africa/guinea-bissau-deposed-embalo-announces-2027-return-2028-presidential-bid/": {
 "fecha": "2026-12-12",
 "img": "https://360angola.com/wp-content/uploads/2026/12/guinea-bissau-deposed-embal-announces-2027-return-2028-presi.jpg",
@@ -203,10 +209,24 @@
 "tipo": "og",
 "v": 2
 },
+"https://desk.ao/2026/12/23/cedeao-considera-demasiado-longo-periodo-transicao-guine-bissau/": {
+"fecha": "2026-12-25",
+"img": "https://desk.ao/partilha/7485.png?v=08d622ee94",
+"tipo": "og",
+"v": 2
+},
 "https://estamosjuntos.co.ao/jovens-empreendedores-dos-palop-apostam-na-tecnologia-para-transformar-negocios-e-melhorar-a-vida-das-comunidades/": {
 "fecha": "2026-12-14",
 "img": "https://estamosjuntos.co.ao/wp-content/uploads/2026/12/IMG_8385-Copy.jpg.webp",
 "tipo": "og",
+"v": 2
+},
+"https://furtherafrica.com/2026/12/24/cabo-verde-housing-enlists-brazil-to-fix-40000-homes/": {
+"fecha": "2026-12-25",
+"img": "",
+"intentos": 1,
+"pendiente": true,
+"tipo": "",
 "v": 2
 },
 "https://guinea-bissau.unfpa.org/en/news/united-across-borders-end-fgm-madina-timbi-hosts-landmark-central-declaration-girls-rights": {
@@ -236,6 +256,12 @@
 "https://kabuverdi.cv/noticias/42976": {
 "fecha": "2026-12-21",
 "img": "https://kabuverdi.cv/noticias/42976/opengraph-image?c9f05fd323f0e643",
+"tipo": "og",
+"v": 2
+},
+"https://kabuverdi.cv/noticias/43481": {
+"fecha": "2026-12-25",
+"img": "https://kabuverdi.cv/noticias/43481/opengraph-image?c9f05fd323f0e643",
 "tipo": "og",
 "v": 2
 },
@@ -281,6 +307,12 @@
 "tipo": "og",
 "v": 2
 },
+"https://plural.cv/noticia/pgr-volta-a-visar-francisco-carvalho-com-investigacao-por-declaracoes-no-parlamento/": {
+"fecha": "2026-12-25",
+"img": "https://plural.cv/wp-content/uploads/2026/12/edificio-pgr_78603.jpg",
+"tipo": "og",
+"v": 2
+},
 "https://plural.cv/noticia/sindicato-alerta-para-perda-do-poder-de-compra-e-pede-reajuste-salarial/": {
 "fecha": "2026-12-24",
 "img": "https://plural.cv/wp-content/uploads/2026/12/carrinho-de-supermercado_moedas.jpg",
@@ -308,6 +340,12 @@
 "https://thekoraledger.com/article/d64bcbb4-532e-4951-8009-b67c45bf7de2": {
 "fecha": "2026-12-23",
 "img": "https://thekoraledger.com/api/photos?id=upload-950c8e16-c682-4f95-9690-9c592659d890",
+"tipo": "og",
+"v": 2
+},
+"https://thesudantimes.com/africa/guinea-bissau-leader-pardons-nine-2022-coup-attempt/": {
+"fecha": "2026-12-25",
+"img": "https://thesudantimes.com/wp-content/uploads/2026/12/guinea-bissau-officers-briefing.png",
 "tipo": "og",
 "v": 2
 },
