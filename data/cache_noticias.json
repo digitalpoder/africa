@@ -23,6 +23,12 @@
 "tipo": "og",
 "v": 2
 },
+"http://kabuverdi.cv/noticias/43732": {
+"fecha": "2026-12-26",
+"img": "https://kabuverdi.cv/noticias/43732/opengraph-image?c9f05fd323f0e643",
+"tipo": "og",
+"v": 2
+},
 "https://360angola.com/economy/cape-verde-import-prices-surge-33-9-year-on-year-in-november/": {
 "fecha": "2026-12-25",
 "img": "https://360angola.com/wp-content/uploads/2025/11/salario-custo-de-vida.jpeg",
@@ -158,6 +164,12 @@
 "https://asemana.cv/index.php/sociedade/103710-cruz-vermelha-cria-escola-de-socorrismo": {
 "fecha": "2026-12-24",
 "img": "https://asemana.cv/images/naom_6b2aa4607a4ca.webp#joomlaImage://local-images/naom_6b2aa4607a4ca.webp?width=960&height=540",
+"tipo": "foto",
+"v": 2
+},
+"https://asemana.cv/index.php/sociedade/103731-santiago-norte-janira-hopffer-almada-sugere-separacao-das-urgencias-e-pede-nova-maternidade": {
+"fecha": "2026-12-26",
+"img": "https://asemana.cv/images/_janira_hopffer_almada_hospital_santa_rita_vieira_1075094d59.webp#joomlaImage://local-images/_janira_hopffer_almada_hospital_santa_rita_vieira_1075094d59.webp?width=500&height=278",
 "tipo": "foto",
 "v": 2
 },
@@ -317,9 +329,21 @@
 "tipo": "og",
 "v": 2
 },
+"https://reliefweb.int/report/cabo-verde/cape-verde-floods-operation-update-4-mdrcv005": {
+"fecha": "2026-12-26",
+"img": "https://reliefweb.int/sites/default/files/styles/large/public/previews/1d/ae/1dae7d09-e578-44f3-9d74-bdf65cd8039b.png",
+"tipo": "og",
+"v": 2
+},
 "https://ruicostaonline.com/post/57252/fmi-da-a-cabo-verde-ate-marco-para-concluir-quatro-avaliacoes-pendentes": {
 "fecha": "2026-12-11",
 "img": "https://minhawebradio.com/contents/27614/posts/953066ad0b380f8f139f754e640c14e5_27614_1796886923.webp",
+"tipo": "og",
+"v": 2
+},
+"https://seculoxxi.press/2026/12/24/bai-cabo-verde-abre-agencia-em-palmarejo-grande/": {
+"fecha": "2026-12-26",
+"img": "https://seculoxxi.press/wp-content/uploads/2026/12/bai-palmarejo-grande-inauguracao-23-dezembro-2026-768x576.jpg",
 "tipo": "og",
 "v": 2
 },
