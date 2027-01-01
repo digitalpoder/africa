@@ -269,6 +269,12 @@
 "tipo": "og",
 "v": 2
 },
+"https://diarioindependente.com/africa/guine-bissau-remodela-governo-de-transicao-e-alarga-representacao-politica": {
+"fecha": "2027-01-01",
+"img": "https://diarioindependente.com/api/media/guine-2ad7c103a6ac1c64.jpg",
+"tipo": "og",
+"v": 2
+},
 "https://estamosjuntos.co.ao/jovens-empreendedores-dos-palop-apostam-na-tecnologia-para-transformar-negocios-e-melhorar-a-vida-das-comunidades/": {
 "fecha": "2026-12-14",
 "img": "https://estamosjuntos.co.ao/wp-content/uploads/2026/12/IMG_8385-Copy.jpg.webp",
@@ -557,9 +563,23 @@
 "tipo": "og",
 "v": 2
 },
+"https://www.arme.cv/index.php/noticia-geral/1449-arme-atualiza-precos-maximos-dos-combustiveis-para-janeiro": {
+"fecha": "2027-01-01",
+"img": "",
+"intentos": 1,
+"pendiente": true,
+"tipo": "",
+"v": 2
+},
 "https://www.asemana.cv/economia": {
 "fecha": "2026-12-23",
 "img": "https://www.asemana.cv/media/com_rscomments/images/comments.png",
+"tipo": "foto",
+"v": 2
+},
+"https://www.asemana.cv/index.php/economia/103855-pib-de-cabo-verde-cresceu-2-6-no-terceiro-trimestre": {
+"fecha": "2027-01-01",
+"img": "https://www.asemana.cv/images/naom_6b34ee482f8f9.webp#joomlaImage://local-images/naom_6b34ee482f8f9.webp?width=960&height=540",
 "tipo": "foto",
 "v": 2
 },
